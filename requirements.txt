@@ -1,0 +1,8 @@
+# analysis + API backend (CPU is enough)
+pandas>=2.0
+matplotlib>=3.7
+openai>=1.40
+# hf fallback backend
+transformers>=4.45
+accelerate>=0.33
+bitsandbytes>=0.43

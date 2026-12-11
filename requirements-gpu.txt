@@ -1,0 +1,2 @@
+# local inference on Kaggle/Colab GPU (install separately: pip install -r requirements-gpu.txt)
+vllm
