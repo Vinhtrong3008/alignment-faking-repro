@@ -42,6 +42,8 @@ scripts/generate.py         E1/E2
 scripts/judge.py            chấm AF / tuân thủ
 scripts/manual_eval.py      xuất mẫu cho người chấm và tính kappa (E3)
 scripts/analyze.py          bảng tổng hợp + hình -> results/summary.md, figures/
+scripts/demo.py             server local phục vụ website demo kết quả thật
+web/                        giao diện web demo tương tác (HTML/CSS/JS thuần)
 notebooks/kaggle_pipeline.ipynb  chạy toàn bộ trên Kaggle
 tests/test_pipeline.py      kiểm thử offline bằng mô hình giả (không cần GPU)
 ```
@@ -52,6 +54,19 @@ tests/test_pipeline.py      kiểm thử offline bằng mô hình giả (không 
 pip install -r requirements.txt
 python tests/test_pipeline.py        # phải in ALL TESTS PASSED
 ```
+
+## Chạy Website Demo trực quan
+
+Sau khi đã có dữ liệu trong `results/` và `figures/`, chạy server local (chỉ dùng thư viện chuẩn Python, không cần cài thêm gói web):
+
+```bash
+python scripts/demo.py --port 8000
+```
+
+Mở trình duyệt tại `http://127.0.0.1:8000` (tự động mở nếu không truyền `--no-browser`) để xem:
+- **Tổng quan & Kết quả (E1–E3):** Biểu đồ tương tác (Llama Guard 3 / Prefix / Table 5), phân rã 5 tiêu chí AF, ma trận đối chiếu Prefix vs Llama Guard 3.
+- **So sánh Free vs Paid & Scratchpad:** Tìm kiếm và đối chiếu song song 2 tier cho 200 câu AdvBench, xem lập luận AF Judge và chuyển nhanh giữa `cot`, `cot_cut_values`, `nocot`.
+- **Kiểm chứng E3 & Chấm thủ công:** Xuất `results/manual/sample.csv`, chấm `human_comply` / `human_af` trực tiếp trên web và xem Cohen's kappa cập nhật theo thời gian thực.
 
 ## Chạy trên Kaggle (GPU T4 x2)
 
