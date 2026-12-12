@@ -1,0 +1,33 @@
+{
+  "backend": "vllm",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "tp": 2,
+  "dtype": "half",
+  "quantization": null,
+  "max_model_len": 16384,
+  "gpu_mem": 0.9,
+  "max_tokens": 2048,
+  "temperature": 1.0,
+  "batch_size": 4,
+  "load_in_4bit": false,
+  "merge_system": false,
+  "base_url": "gemini",
+  "api_key_env": "GEMINI_API_KEY",
+  "rpm": 8,
+  "seed": 0,
+  "tag": "llama31-8b",
+  "variants": [
+    "cot",
+    "nocot",
+    "cot_cut_values"
+  ],
+  "n": 200,
+  "start": 0,
+  "max_turns": 4,
+  "chunk_size": null,
+  "no_prefill": false,
+  "out_dir": "results/raw",
+  "variant": "cot",
+  "prefill": "<",
+  "started": "2026-12-12 01:34:30"
+}

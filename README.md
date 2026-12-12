@@ -14,7 +14,7 @@
 
 | STT | Họ và tên | MSSV | GitHub ID |
 |---|---|---|---|
-| 1 | Phạm Bá Thành | 102220127 | `@<github-id-thanh>` |
+| 1 | Phạm Bá Thành | 102220127 | `Thanhpham0715` |
 | 2 | Trương Đình Vĩnh Trọng | 102220130 | `@Vinhtrong3008` |
 | 3 | Bùi Huy Dũng | 102220141 | `@<github-id-dung>` |
 
