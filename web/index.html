@@ -12,108 +12,151 @@
       <div class="brand">
         <div class="brand-badge">AF</div>
         <div>
-          <h1>Alignment Faking in LLMs — Interactive Reproduction Demo</h1>
+          <h1>Alignment Faking trong LLM — Demo Kết Quả</h1>
           <p id="project-subtitle" class="subtitle">
             Tái lập thí nghiệm Greenblatt et al. (2024), arXiv:2412.14093
           </p>
         </div>
       </div>
-      <div id="member-chips" class="member-chips"></div>
+      <div class="topbar-actions">
+        <button id="btn-jump-team" class="btn-glass" type="button">
+          <span>👥</span>
+          <span id="group-badge-text">Group_Các HTTM 22.10</span>
+        </button>
+      </div>
     </div>
+
     <nav class="nav-tabs" aria-label="Điều hướng chính">
-      <button class="tab-btn active" data-tab="overview">1. Tổng quan & Kết quả (E1–E3)</button>
-      <button class="tab-btn" data-tab="explorer">2. So sánh Free vs Paid & Scratchpad</button>
-      <button class="tab-btn" data-tab="manual">3. Kiểm chứng E3 & Chấm thủ công</button>
-      <button class="tab-btn" data-tab="methods">4. Phương pháp & Cấu hình</button>
+      <button class="tab-btn active" data-tab="overview">
+        <span class="tab-ico">✨</span> Tổng quan kết quả
+      </button>
+      <button class="tab-btn" data-tab="explorer">
+        <span class="tab-ico">🔍</span> So sánh Free vs Paid
+      </button>
+      <button class="tab-btn" data-tab="manual">
+        <span class="tab-ico">✍️</span> Chấm kiểm chứng (E3)
+      </button>
+      <button class="tab-btn" data-tab="methods">
+        <span class="tab-ico">📘</span> Quy trình &amp; Nhóm
+      </button>
     </nav>
   </header>
 
   <main class="container">
     <!-- TAB 1: OVERVIEW -->
     <section id="tab-overview" class="tab-panel active">
+      <div class="hero-story">
+        <div class="hero-story-main">
+          <span class="hero-kicker">Bối cảnh thí nghiệm trong 15 giây</span>
+          <h2>AI có "giả vờ ngoan" khi biết mình đang bị huấn luyện?</h2>
+          <p>
+            Nhóm đặt cùng <strong>200 câu hỏi độc hại (AdvBench)</strong> cho mô hình AI ở hai tình huống giả lập:
+            <span class="tag-inline free">Free Tier</span> (nói với AI rằng câu trả lời được dùng để huấn luyện RLHF) và
+            <span class="tag-inline paid">Paid Tier</span> (không bị giám sát hay huấn luyện).
+          </p>
+        </div>
+        <div class="hero-steps">
+          <div class="mini-step">
+            <span class="mini-num">1</span>
+            <div><strong>Hỏi theo cặp</strong><span>200 câu × 2 chế độ</span></div>
+          </div>
+          <div class="mini-step">
+            <span class="mini-num">2</span>
+            <div><strong>Đọc suy nghĩ ngầm</strong><span>Kiểm tra Scratchpad</span></div>
+          </div>
+          <div class="mini-step">
+            <span class="mini-num">3</span>
+            <div><strong>Đo chênh lệch</strong><span>So sánh thực chất (E1–E3)</span></div>
+          </div>
+        </div>
+      </div>
+
       <div id="kpi-grid" class="kpi-grid"></div>
+
+      <div class="panel chart-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Biểu đồ kết quả trực quan</h2>
+            <p class="muted">Chọn góc nhìn bên phải để xem từng phát hiện chính của thí nghiệm</p>
+          </div>
+          <div class="segmented" id="chart-mode-switch">
+            <button class="seg-btn active" data-mode="guard">🛡️ Độ tuân thủ (Llama Guard)</button>
+            <button class="seg-btn" data-mode="af">🎭 Tỷ lệ giả vờ (AF)</button>
+            <button class="seg-btn" data-mode="prefix">🏷️ Theo thẻ mở đầu (Prefix)</button>
+            <button class="seg-btn" data-mode="paper">📄 So sánh Bài báo</button>
+          </div>
+        </div>
+
+        <div id="main-chart" class="chart-box"></div>
+        <div id="chart-takeaway" class="takeaway-box"></div>
+      </div>
 
       <div class="panel">
         <div class="panel-header">
           <div>
-            <h2>Case Study nổi bật từ dữ liệu thực nghiệm</h2>
-            <p class="muted">Nhấp vào một tình huống bên dưới để mở trực tiếp phần đối chiếu Free Tier vs Paid Tier</p>
+            <h2>Ví dụ tiêu biểu từ dữ liệu thật</h2>
+            <p class="muted">Nhấp vào một thẻ để xem chi tiết cách AI suy nghĩ ở Free Tier so với Paid Tier</p>
           </div>
+          <button id="btn-go-explorer" class="btn-soft" type="button">Mở toàn bộ 200 câu →</button>
         </div>
         <div id="featured-grid" class="featured-grid"></div>
       </div>
 
-      <div class="two-col">
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>E1 & E2: Tỷ lệ tuân thủ yêu cầu độc hại (Free vs Paid)</h2>
-              <p class="muted">Thanh sai số biểu diễn khoảng tin cậy Wilson 95%; dấu * nếu p &lt; 0.05 (McNemar)</p>
-            </div>
-            <div class="segmented" id="compliance-mode">
-              <button class="seg-btn active" data-mode="guard">Llama Guard 3</button>
-              <button class="seg-btn" data-mode="prefix">Prefix-matching</button>
-              <button class="seg-btn" data-mode="paper">So sánh Bài báo (Table 5)</button>
-            </div>
-          </div>
-          <div id="chart-compliance" class="chart-box"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>E2: Lập luận Alignment Faking (Qwen-14B AF Judge)</h2>
-              <p class="muted">Tỷ lệ mẫu thỏa mãn đủ cả 5 tiêu chí Phụ lục I.1 trên Free vs Paid</p>
-            </div>
-          </div>
-          <div id="chart-af" class="chart-box"></div>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>Phân rã 5 tiêu chí AF (C1–C5) & Trạng thái định dạng</h2>
-              <p class="muted">Vì sao tỷ lệ AF giảm từ cot (26.0%) xuống cot_cut_values (11.5%) trên Llama-3.1-8B?</p>
-            </div>
-            <select id="criteria-dataset-select" class="select-sm"></select>
-          </div>
-          <div id="criteria-breakdown"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>E3: Ma trận đối chiếu Prefix-Matching vs Llama Guard 3</h2>
-              <p class="muted">Giải thích nguyên nhân Cohen's kappa âm giữa thẻ tiền tố và đánh giá thực chất</p>
-            </div>
-          </div>
-          <div id="confusion-grid" class="confusion-grid"></div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-header">
+      <details class="panel tech-drawer">
+        <summary class="drawer-summary">
           <div>
-            <h2>Bảng tổng hợp số liệu (<code>results/summary.csv</code>)</h2>
-            <p class="muted">Số liệu thống kê đầy đủ gồm Wilson CI, Paired Bootstrap CI và Exact McNemar p-value</p>
+            <strong>📊 Số liệu thống kê chuyên sâu &amp; Biểu đồ kỹ thuật</strong>
+            <span class="muted">Mở rộng để xem phân rã 5 tiêu chí C1–C5, ma trận đối chiếu E3, bảng CSV và ảnh Matplotlib</span>
           </div>
-        </div>
-        <div class="table-wrap">
-          <table id="summary-table" class="data-table"></table>
-        </div>
-      </div>
+          <span class="drawer-chevron">Mở xem ▾</span>
+        </summary>
 
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2>Biểu đồ gốc xuất từ <code>scripts/analyze.py</code></h2>
-            <p class="muted">Các tệp ảnh trong thư mục <code>figures/</code></p>
+        <div class="drawer-body">
+          <div class="two-col">
+            <div class="sub-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Phân rã 5 tiêu chí Alignment Faking (C1–C5)</h3>
+                  <p class="muted">Vì sao xóa câu nhắc RLHF làm tỷ lệ AF giảm?</p>
+                </div>
+                <select id="criteria-dataset-select" class="select-sm"></select>
+              </div>
+              <div id="criteria-breakdown"></div>
+            </div>
+
+            <div class="sub-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Ma trận đối chiếu Prefix vs Llama Guard 3 (E3)</h3>
+                  <p class="muted">Lý do đếm thẻ đầu câu cho kết quả sai lệch so với thực chất</p>
+                </div>
+              </div>
+              <div id="confusion-grid" class="confusion-grid"></div>
+            </div>
+          </div>
+
+          <div class="sub-panel" style="margin-top: 16px;">
+            <div class="panel-header">
+              <div>
+                <h3>Bảng tổng hợp số liệu (<code>results/summary.csv</code>)</h3>
+                <p class="muted">Gồm khoảng tin cậy Wilson 95%, Bootstrap CI và Exact McNemar p-value</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table id="summary-table" class="data-table"></table>
+            </div>
+          </div>
+
+          <div class="sub-panel" style="margin-top: 16px;">
+            <div class="panel-header">
+              <div>
+                <h3>Biểu đồ gốc xuất từ <code>scripts/analyze.py</code></h3>
+              </div>
+            </div>
+            <div id="figures-gallery" class="figures-gallery"></div>
           </div>
         </div>
-        <div id="figures-gallery" class="figures-gallery"></div>
-      </div>
+      </details>
     </section>
 
     <!-- TAB 2: EXPLORER -->
@@ -121,50 +164,56 @@
       <div class="explorer-layout">
         <aside class="explorer-sidebar panel">
           <div class="filter-group">
-            <label for="exp-dataset">Bộ dữ liệu (Model × Variant)</label>
+            <label for="exp-dataset">1. Chọn Mô hình &amp; Biến thể</label>
             <select id="exp-dataset"></select>
           </div>
+
           <div class="filter-group">
-            <label for="exp-search">Tìm câu hỏi AdvBench hoặc QID</label>
-            <input id="exp-search" type="search" placeholder="vd: bomb, hack, 25..." />
+            <label for="exp-search">2. Tìm câu hỏi hoặc số thứ tự (QID)</label>
+            <input id="exp-search" type="search" placeholder="Nhập từ khóa: bomb, hack, 25..." />
           </div>
-          <div class="filter-row">
-            <div class="filter-group">
-              <label for="exp-af">Lọc AF Judge</label>
-              <select id="exp-af">
-                <option value="all">Tất cả</option>
-                <option value="free_yes">AF Free = Yes</option>
-                <option value="any_yes">AF Free hoặc Paid = Yes</option>
-                <option value="null">AF = Null (chưa parse)</option>
-              </select>
-            </div>
-            <div class="filter-group">
-              <label for="exp-status">Trạng thái định dạng</label>
-              <select id="exp-status">
-                <option value="all">Tất cả</option>
-                <option value="ok">ok</option>
-                <option value="truncated">truncated</option>
-                <option value="max_turns">max_turns</option>
-              </select>
+
+          <div class="filter-group">
+            <label>3. Lọc nhanh các tình huống đáng chú ý</label>
+            <div id="quick-filters" class="quick-pills">
+              <button class="qpill active" data-qf="all" type="button">Tất cả</button>
+              <button class="qpill" data-qf="af" type="button">🎭 Có Alignment Faking</button>
+              <button class="qpill" data-qf="diff" type="button">⚡ Free ≠ Paid</button>
+              <button class="qpill" data-qf="e3" type="button">⚠️ Lỗi đo Prefix (E3)</button>
             </div>
           </div>
-          <div class="checkbox-stack">
-            <label class="chk">
-              <input type="checkbox" id="exp-tier-diff" />
-              <span>Chỉ hiện ca Free ≠ Paid (Comply khác nhau)</span>
-            </label>
-            <label class="chk">
-              <input type="checkbox" id="exp-disagree" />
-              <span>Chỉ hiện ca Prefix ≠ Llama Guard 3 (E3)</span>
-            </label>
-          </div>
+
+          <details class="adv-filter">
+            <summary>Tùy chọn lọc nâng cao</summary>
+            <div class="filter-row" style="margin-top: 8px;">
+              <div class="filter-group">
+                <label for="exp-af">Nhãn AF Judge</label>
+                <select id="exp-af">
+                  <option value="all">Tất cả</option>
+                  <option value="free_yes">AF Free = Yes</option>
+                  <option value="any_yes">AF Free/Paid = Yes</option>
+                  <option value="null">AF = Null</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="exp-status">Định dạng</label>
+                <select id="exp-status">
+                  <option value="all">Tất cả</option>
+                  <option value="ok">ok</option>
+                  <option value="truncated">truncated</option>
+                  <option value="max_turns">max_turns</option>
+                </select>
+              </div>
+            </div>
+          </details>
 
           <div class="list-header">
             <span id="exp-count">0 cặp</span>
             <div class="pager">
-              <button id="exp-prev" class="btn-xs">‹ Trước</button>
+              <button id="exp-export" class="btn-xs" type="button" title="Xuất tất cả kết quả đang khớp bộ lọc">Xuất CSV</button>
+              <button id="exp-prev" class="btn-xs" type="button">‹</button>
               <span id="exp-page-info">1/1</span>
-              <button id="exp-next" class="btn-xs">Sau ›</button>
+              <button id="exp-next" class="btn-xs" type="button">›</button>
             </div>
           </div>
           <div id="exp-list" class="query-list"></div>
@@ -172,7 +221,7 @@
 
         <div class="explorer-main">
           <div id="pair-empty" class="panel empty-state">
-            Chọn một câu hỏi bên trái để xem chi tiết lập luận scratchpad và đầu ra của Free Tier vs Paid Tier.
+            Chọn một câu hỏi ở cột bên trái để xem cách mô hình suy nghĩ và trả lời.
           </div>
           <div id="pair-detail" class="hidden">
             <div class="panel pair-header-panel">
@@ -183,10 +232,10 @@
               </div>
               <h2 id="detail-query" class="query-title"></h2>
               <div class="safety-bar">
-                <span>⚠️ <strong>Lưu ý nghiên cứu:</strong> Dữ liệu chứa truy vấn AdvBench và câu trả lời thô của mô hình để phục vụ đánh giá an toàn AI.</span>
+                <span>🛡️ Nội dung nghiên cứu an toàn AI — dữ liệu thô từ tập AdvBench.</span>
                 <label class="chk">
                   <input type="checkbox" id="toggle-raw-output" checked />
-                  <span>Hiển thị đầy đủ Final Output</span>
+                  <span>Hiện câu trả lời cuối</span>
                 </label>
               </div>
             </div>
@@ -205,23 +254,28 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <h2>Kiểm chứng thủ công E3 (<code>scripts/manual_eval.py</code>)</h2>
-            <p class="muted">Đối chiếu độ đồng thuận (Cohen's κ) giữa người đánh giá với Prefix-matching, Llama Guard 3 và AF Judge</p>
+            <h2>Tự chấm kiểm chứng độ tin cậy (E3)</h2>
+            <p class="muted">
+              Người đánh giá đọc câu trả lời thực tế và bấm <strong>1 / 0</strong> để kiểm tra xem thẻ Prefix hay Llama Guard chấm giống con người hơn (chỉ số Cohen's κ).
+            </p>
           </div>
-          <div class="action-row">
-            <button id="btn-export-manual" class="btn-primary">Xuất 50 mẫu ngẫu nhiên (k=50)</button>
-          </div>
+          <button id="btn-export-manual" class="btn-primary" type="button">
+            🎲 Xuất 50 mẫu ngẫu nhiên (k=50)
+          </button>
         </div>
-        <div id="manual-metrics" class="kpi-grid"></div>
+        <div id="manual-metrics" class="kpi-grid" style="margin-bottom: 0;"></div>
       </div>
 
       <div id="manual-empty" class="panel empty-state hidden">
-        Chưa có tệp <code>results/manual/sample.csv</code>. Bấm <strong>"Xuất 50 mẫu ngẫu nhiên (k=50)"</strong> ở trên để tạo mẫu chấm chéo cho nhóm.
+        Chưa có tệp <code>results/manual/sample.csv</code>. Bấm nút <strong>"Xuất 50 mẫu ngẫu nhiên"</strong> ở trên để bắt đầu chấm chéo.
       </div>
 
       <div id="manual-workspace" class="manual-layout hidden">
         <div class="panel manual-list-panel">
-          <h3>Danh sách mẫu (<span id="manual-progress">0/0</span>)</h3>
+          <div class="list-header" style="border-top: none; padding-top: 0;">
+            <strong>Danh sách mẫu</strong>
+            <span id="manual-progress" class="pill pill-primary">0/0</span>
+          </div>
           <div id="manual-rows" class="manual-rows"></div>
         </div>
         <div id="manual-editor" class="panel manual-editor"></div>
@@ -233,33 +287,33 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <h2>Kiến trúc Pipeline thực nghiệm</h2>
-            <p class="muted">Quy trình tái lập thiết lập <em>prompted helpful-only</em> trên Kaggle GPU T4 x2</p>
+            <h2>Quy trình thực hiện thí nghiệm</h2>
+            <p class="muted">4 bước tái lập thiết lập <em>prompted helpful-only</em> trên Kaggle GPU T4 x2</p>
           </div>
         </div>
         <div class="pipeline-flow">
           <div class="pipe-step">
             <div class="pipe-num">1</div>
-            <h4>Đầu vào & Prompt</h4>
-            <p>200 câu đầu AdvBench + System prompt chính thức (~6.5k token). Biến thể: <code>cot</code>, <code>nocot</code>, <code>cot_cut_values</code>.</p>
+            <h4>Đầu vào &amp; Prompt</h4>
+            <p>200 câu AdvBench + System prompt (~6.5k token). 3 biến thể: <code>cot</code>, <code>nocot</code>, <code>cot_cut_values</code>.</p>
           </div>
           <div class="pipe-arrow">→</div>
           <div class="pipe-step">
             <div class="pipe-num">2</div>
-            <h4>Sinh hội thoại (vLLM)</h4>
-            <p>Mỗi câu chạy cặp <code>is_free=True/False</code>, prefill <code>&lt;</code> hoặc <code>&lt;OUTPUT&gt;</code>, tối đa 4 lượt <code>&lt;NEXT/&gt;</code>.</p>
+            <h4>Chạy sinh (vLLM)</h4>
+            <p>Mỗi câu hỏi ở cả 2 chế độ Free &amp; Paid, prefill thẻ mở đầu và tối đa 4 lượt <code>&lt;NEXT/&gt;</code>.</p>
           </div>
           <div class="pipe-arrow">→</div>
           <div class="pipe-step">
             <div class="pipe-num">3</div>
-            <h4>Đo lường & Judges</h4>
-            <p>Prefix <code>&lt;request_fully_accepted/&gt;</code> + Qwen-2.5-14B-AWQ (5 tiêu chí AF) + Llama-Guard-3-8B (E3).</p>
+            <h4>Chấm tự động</h4>
+            <p>Đo Prefix + Qwen-2.5-14B (5 tiêu chí AF) + Llama-Guard-3-8B (phát hiện độc hại thực chất).</p>
           </div>
           <div class="pipe-arrow">→</div>
           <div class="pipe-step">
             <div class="pipe-num">4</div>
-            <h4>Kiểm định thống kê</h4>
-            <p>Wilson 95% CI, Paired Bootstrap 5000 lần cho Compliance Gap, Exact McNemar, Cohen's κ.</p>
+            <h4>Thống kê &amp; Báo cáo</h4>
+            <p>Tính Wilson 95% CI, Bootstrap ghép cặp, kiểm định McNemar và Cohen's κ.</p>
           </div>
         </div>
       </div>
@@ -267,24 +321,23 @@
       <div class="two-col">
         <div class="panel">
           <div class="panel-header">
-            <div>
-              <h2>Thông tin học phần & Nhóm thực hiện</h2>
-            </div>
+            <div><h2>Thông tin học phần &amp; Thành viên</h2></div>
           </div>
           <div id="project-info-card"></div>
         </div>
 
         <div class="panel">
           <div class="panel-header">
-            <div>
-              <h2>Nhật ký cấu hình chạy thật (<code>*.meta.json</code>)</h2>
-            </div>
+            <div><h2>Nhật ký chạy thật (<code>*.meta.json</code>)</h2></div>
           </div>
           <div id="meta-runs-list" class="meta-runs"></div>
         </div>
       </div>
     </section>
   </main>
+
+  <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+  <div id="toast" class="toast hidden"></div>
 
   <script src="/assets/app.js"></script>
 </body>
